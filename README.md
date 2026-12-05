@@ -4,9 +4,20 @@
 [![Docker Image Size](https://img.shields.io/docker/image-size/xsetiadi/rdm-madrasah/latest)](https://hub.docker.com/r/xsetiadi/rdm-madrasah)
 [![Platform](https://img.shields.io/badge/platform-amd64%20%7C%20arm64-blue)](https://hub.docker.com/r/xsetiadi/rdm-madrasah)
 
-Solusi *deploy* mandiri untuk **Rapor Digital Madrasah (RDM)**. 
+## 📖 Latar Belakang (The "Chicken and Egg" Paradox)
 
-Berbeda dengan image Docker resmi Kemenag yang terkadang belum diperbarui, repositori ini menggunakan pendekatan **Minihosting Installer**. Saat pertama kali dijalankan, Anda akan diarahkan ke halaman instalasi berbasis web yang akan **otomatis mengunduh source code RDM versi terbaru** langsung dari server Kemenag.
+Proyek ini lahir dari pengalaman frustrasi saat mencoba melakukan *deploy* menggunakan image Docker resmi dari Kemenag. Terdapat sebuah "paradoks" teknis yang dialami oleh banyak pengguna di lapangan:
+
+1. Image Docker resmi yang beredar di Docker Hub seringkali sudah tertinggal (outdated).
+2. Saat aplikasi dijalankan, RDM mendeteksi versi lama dan **memaksa pengguna untuk melakukan update** melalui web interface.
+3. Untuk melakukan update, pengguna harus login sebagai **Proktor**.
+4. **Masalahnya:** Pengguna tidak bisa login karena build versi lama seringkali menolak akses atau *crash* (misalnya karena ketidakcocokan versi PHP dan ionCube).
+5. Jika mencoba melakukan update otomatis secara online, proses tersebut seringkali digagalkan oleh **WAF (Web Application Firewall)** Kemenag atau masalah resolusi DNS, sehingga muncul pesan *"Update Gagal"*.
+
+**Solusinya:**
+Daripada menggunakan image *pre-built* yang sulit di-update secara manual, repositori ini menggunakan pendekatan **MiniHosting Installer**. Image Docker ini sengaja dibuat "kosong" (hanya berisi PHP, Apache, dan ionCube). Saat pertama kali dijalankan, pengguna akan disuguhi halaman instalasi murni yang langsung mengunduh source code RDM paling baru langsung dari server Kemenag, tanpa terhalang WAF atau masalah sesi login.
+
+---
 
 ## ✨ Fitur
 - **Selalu Up-to-Date:** Selalu mengunduh source code versi terbaru saat instalasi pertama.
