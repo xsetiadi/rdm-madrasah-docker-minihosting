@@ -76,7 +76,13 @@ docker buildx build --platform linux/amd64,linux/arm64 -t xsetiadi/rdm-madrasah:
 ```
 
 ---
+## ⚖️ Lisensi
 
+Kode infrastruktur dalam repositori ini (termasuk `Dockerfile`, `docker-compose.yml`, `entrypoint.sh`, dan dokumentasi) dilisensikan di bawah **MIT License**. 
+
+**PENTING:** Lisensi MIT ini **tidak berlaku** untuk Aplikasi RDM, file `minihosting`, atau source code apa pun yang diunduh dari server Kemenag. Aplikasi RDM dan instalernya adalah hak cipta milik Kementerian Agama Republik Indonesia.
+
+---
 ## ⚠️ Disclaimer
 
 *Image* Docker ini dikelola secara **tidak resmi (unofficial)** oleh komunitas/developer independen. Tujuan dari proyek ini adalah untuk mempermudah proses *dockerization* dan deployment bagi para pengguna, khususnya di lingkungan madrasah.
