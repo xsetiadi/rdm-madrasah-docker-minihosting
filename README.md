@@ -64,15 +64,15 @@ docker compose up -d
 
 ---
 
-## 🛠️ Cara Build Sendiri (Untuk Kontributor)
+### 🛠️ Cara Build Sendiri (Untuk Kontributor)
 Jika Anda ingin memodifikasi atau mem-build image ini dari awal:
 ```bash
-docker build -t xsetiadi/rdm-madrasah:latest .
+docker build -t usernameanda/rdm-madrasah:latest .
 ```
 
-Untuk build multi-arsitektur (AMD64 & ARM64) dan langsung push ke Docker Hub:
+Untuk build multi-arsitektur (AMD64 & ARM64) dan langsung push ke Docker Hub Anda sendiri (pastikan Anda sudah docker login):
 ```bash
-docker buildx build --platform linux/amd64,linux/arm64 -t xsetiadi/rdm-madrasah:latest --push .
+docker buildx build --platform linux/amd64,linux/arm64 -t usernameanda/rdm-madrasah:latest --push .
 ```
 
 ---
