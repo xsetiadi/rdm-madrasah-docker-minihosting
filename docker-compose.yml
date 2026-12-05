@@ -1,6 +1,6 @@
 services:
   rdm:
-    image: rdm-xse-rdm:latest
+    image: xsetiadi/rdm-madrasah:latest
     container_name: rdm
     restart: unless-stopped
     depends_on:
